@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://github.com/halilozel1903/compose-connectivity/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/compose-connectivity/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://jitpack.io/#halilozel1903/compose-connectivity"><img src="https://jitpack.io/v/halilozel1903/compose-connectivity.svg" alt="JitPack"></a>
-  <img src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4">
-  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.09-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5">
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.12-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
   <img src="https://img.shields.io/badge/minSdk-24-3DDC84?logo=android&logoColor=white" alt="minSdk 24">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
 </p>
@@ -27,6 +27,14 @@ Captured from the sample app on an Android emulator by CI.
 | Offline | Back online | Metered (cellular) | Dark mode |
 | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/offline-light.png" alt="Offline banner and dimmed actions" width="260"> | <img src="docs/screenshots/reconnected-light.png" alt="Back online banner" width="260"> | <img src="docs/screenshots/metered-light.png" alt="Status card on a metered cellular network" width="260"> | <img src="docs/screenshots/offline-dark.png" alt="Offline banner in dark mode" width="260"> |
+
+<details>
+<summary>More screens in dark mode</summary>
+<br>
+
+<img src="docs/screenshots/metered-dark.png" alt="Status card on a metered cellular network, in dark mode" width="260"> <img src="docs/screenshots/reconnected-dark.png" alt="Back online banner, in dark mode" width="260">
+
+</details>
 
 ## Why
 
@@ -60,9 +68,9 @@ Then the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.halilozel1903.compose-connectivity:connectivity:1.0.0")
+    implementation("com.github.halilozel1903.compose-connectivity:connectivity:1.1.0")
     // Pure Kotlin model, debounce and banner logic only (for JVM/KMP modules):
-    // implementation("com.github.halilozel1903.compose-connectivity:connectivity-core:1.0.0")
+    // implementation("com.github.halilozel1903.compose-connectivity:connectivity-core:1.1.0")
 }
 ```
 
@@ -211,9 +219,20 @@ adb shell am start -n io.github.halilozel1903.connectivity.sample/.MainActivity 
 | `connectivity` | Android: `AndroidConnectivityMonitor`, Compose APIs and the banner |
 | `sample` | A news reader that shows everything, with fake statuses for screenshots |
 
+## Requirements
+
+- Android with `minSdk` 24 or higher
+- `compileSdk` 37.1 or higher (Compose BOM 2026.12 asks for it)
+- For the pure Kotlin module: any JVM or Android project on Java 17
+- To build this repository: JDK 17 or newer and Android SDK 37.2; the Gradle wrapper downloads the rest
+
 ## Tech stack
 
-Kotlin 2.4 · AGP 9.4 with built-in Kotlin · Gradle 9.6 · Jetpack Compose (BOM 2026.09) · Material 3 · Coroutines & Flow · Lifecycle Compose · GitHub Actions
+Kotlin 2.5 · AGP 9.5 with built-in Kotlin · Gradle 9.9 · Jetpack Compose (BOM 2026.12) · Material 3 · Coroutines & Flow · Lifecycle Compose · GitHub Actions
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./gradlew test` before opening a PR.
 
 ## License
 
